@@ -1,12 +1,12 @@
 <div align="center">
 
-**CINEMATIC VIDEO SKILL　/　CODEX**
+**CINEMATIC VIDEO SKILL　/　CODEX 短片制作与运镜**
 
 <h1>把一块手表开上赛道</h1>
 
-<p><strong>先有作品，后有 Skill。</strong>这里展示的 8 段 GIF 都来自我之前在本地做的视频，均未使用这套 Skill 生成。</p>
+<p><strong>先有作品，后有 Skill。</strong>这 8 段 GIF 均截自我此前在本地做的视频，原片没有用这套 Skill 生成。</p>
 
-<a href="examples/watch-to-race.gif"><img src="examples/watch-to-race.gif" alt="镜头从机械表的指针拉开，表盘成了方向盘，车架和红色车壳依次合拢，赛车驶上赛道" width="760"></a>
+<a href="examples/watch-to-race.gif"><img src="examples/preview/watch-to-race.webp" alt="镜头从机械表的指针拉开，表盘成了方向盘，车架和红色车壳依次合拢，赛车驶上赛道" width="760"></a>
 
 <p><b>先盯住秒针的轴心。等你看清方向盘，车架已经从镜头两边长出来了。</b></p>
 
@@ -20,7 +20,7 @@
 
 它把分镜、运镜、三维预演、剪辑、音画校对和局部返修整理成可复用的步骤，配上可以在本地运行的脚本。这里说的「蒸馏」指提炼工作方法，没有训练新的模型。
 
-比如上面这个镜头。两个圆都在画面中间，为什么切过去还是会跳？后来我们把叠化前后的画面放在一起看，发现两个圆心在竖直方向上差了约 **22 个像素**。先调相机，再复查接缝后的几帧，才把那一下跳动压下去。[看这次返修记录](.agents/skills/make-cinematic-video/references/repair.md#tibo-的实际例子)
+拿上面这个镜头来说，两个圆都在画面中间，为什么切过去还是会跳？后来我们把叠化前后的画面放在一起看，发现两个圆心在竖直方向上差了约 **22 个像素**。先调相机，再复查接缝后的几帧，才把那一下跳动压下去。[看这次返修记录](.agents/skills/make-cinematic-video/references/repair.md#tibo-的实际例子)
 
 **这个 Skill 不是万能的。** 它能帮你把「不够丝滑」拆成能试、能比较的改动，但无法保证一条提示词就复现这些镜头。素材、审美判断和每一轮反馈都会改变结果。**我会一直用新片验证、优化和更新它。**
 
@@ -32,12 +32,12 @@
 
 <table>
 <tr>
-<td width="50%" valign="top"><a href="examples/race-to-sub.gif"><img src="examples/race-to-sub.gif" width="100%" alt="赛车拆解，镜头钻入轮毂，推进器和潜艇重新合拢"></a><br><b>赛车 → 潜艇</b><br>车壳散开时，画面里到处都是零件。让轮毂留在视线中央，观众就知道接下来该看哪儿。</td>
-<td width="50%" valign="top"><a href="examples/whale-breach.gif"><img src="examples/whale-breach.gif" width="100%" alt="镜头从水下跟随鲸鱼冲破海面，鲸身翻起后回落，激起浪花"></a><br><b>深海 → 鲸跃</b><br>有一版切完镜头，连胸鳍的形状都变了。后来让两镜共用同一个鲸鱼模型，先接上姿态，再换水面光影。</td>
+<td width="50%" valign="top"><a href="examples/race-to-sub.gif"><img src="examples/preview/race-to-sub.webp" width="100%" alt="赛车拆解，镜头钻入轮毂，推进器和潜艇重新合拢"></a><br><b>赛车 → 潜艇</b><br>车壳散开时，画面里到处都是零件。让轮毂留在视线中央，观众就知道接下来该看哪儿。</td>
+<td width="50%" valign="top"><a href="examples/whale-breach.gif"><img src="examples/preview/whale-breach.webp" width="100%" alt="镜头从水下跟随鲸鱼冲破海面，鲸身翻起后回落，激起浪花"></a><br><b>深海 → 鲸跃</b><br>有一版切完镜头，连胸鳍的形状都变了。后来让两镜共用同一个鲸鱼模型，先接上姿态，再换水面光影。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="examples/sea-to-piano.gif"><img src="examples/sea-to-piano.gif" width="100%" alt="海面起伏的白色倒影慢慢拉直，一滴水打出涟漪，镜头拉远露出黑色钢琴"></a><br><b>海面 → 钢琴</b><br>我想让观众晚一点才认出钢琴。先把海上的反光拉成一道直线，等最后一圈涟漪散去，再露出琴键。</td>
-<td width="50%" valign="top"><a href="examples/piano-to-watch.gif"><img src="examples/piano-to-watch.gif" width="100%" alt="镜头推向琴槌侧面的红色轴心，进入机械表齿轮后再拉远至整块表"></a><br><b>琴槌 → 机芯</b><br>回到手表的入口藏在琴槌侧面。把那颗红色轴心放大，下一镜的齿轮就能接住视线。</td>
+<td width="50%" valign="top"><a href="examples/sea-to-piano.gif"><img src="examples/preview/sea-to-piano.webp" width="100%" alt="海面起伏的白色倒影慢慢拉直，一滴水打出涟漪，镜头拉远露出黑色钢琴"></a><br><b>海面 → 钢琴</b><br>我想让观众晚一点才认出钢琴。先把海上的反光拉成一道直线，等最后一圈涟漪散去，再露出琴键。</td>
+<td width="50%" valign="top"><a href="examples/piano-to-watch.gif"><img src="examples/preview/piano-to-watch.webp" width="100%" alt="镜头推向琴槌侧面的红色轴心，进入机械表齿轮后再拉远至整块表"></a><br><b>琴槌 → 机芯</b><br>回到手表的入口藏在琴槌侧面。把那颗红色轴心放大，下一镜的齿轮就能接住视线。</td>
 </tr>
 </table>
 
@@ -46,15 +46,15 @@
 **《尼伯龙根·雨夜》**　先让人跟着尾灯走。等镜头撤远，车还在原来的路上，天上却多了一座城。
 
 <p align="center">
-<a href="examples/rain-taxi.gif"><img src="examples/rain-taxi.gif" width="49%" alt="雨夜低机位跟拍红色出租车，霓虹沿湿路面掠过"></a>
-<a href="examples/inverted-city.gif"><img src="examples/inverted-city.gif" width="49%" alt="从出租车尾灯拉远，桥面和头顶倒悬的城市同时出现"></a>
+<a href="examples/rain-taxi.gif"><img src="examples/preview/rain-taxi.webp" width="49%" alt="雨夜低机位跟拍红色出租车，霓虹沿湿路面掠过"></a>
+<a href="examples/inverted-city.gif"><img src="examples/preview/inverted-city.webp" width="49%" alt="从出租车尾灯拉远，桥面和头顶倒悬的城市同时出现"></a>
 </p>
 
 ## 03　谁停下来，谁继续动
 
 <table>
 <tr>
-<td width="32%"><a href="examples/ginkgo-glass.gif"><img src="examples/ginkgo-glass.gif" alt="银杏叶触碰车窗，玻璃荡开涟漪，叶片悬停而另一列车从身后掠过" width="270"></a></td>
+<td width="32%"><a href="examples/ginkgo-glass.gif"><img src="examples/preview/ginkgo-glass.webp" alt="银杏叶触碰车窗，玻璃荡开涟漪，叶片悬停而另一列车从身后掠过" width="270"></a></td>
 <td valign="middle">
 
 **《等你一起走》 · 银杏穿窗 / 镜头预演**
@@ -71,7 +71,7 @@
 </tr>
 </table>
 
-<sub>以上 8 段都从我的本地视频截取。GIF 无声，已缩小尺寸和帧率，赛车拆解一段以 1.5 倍速展示。点击动图可单独查看。下载包不含原片工程、模型权重、音乐或第三方服务额度。</sub>
+<sub>以上 8 段均截自我的本地视频。页面使用轻量动态预览，点击每段可看对应的 GIF。预览和 GIF 均无声，已缩小尺寸和帧率，赛车拆解一段以 1.5 倍速展示。下载包不含原片工程、模型权重、音乐或第三方服务额度。</sub>
 
 <a id="start"></a>
 
