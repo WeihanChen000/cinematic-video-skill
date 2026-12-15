@@ -1,2 +1,190 @@
-# cinematic-video-skill
-inematic-video-skill
+<div align="center">
+
+**CINEMATIC VIDEO SKILL　/　CODEX**
+
+<h1>把一块手表开上赛道</h1>
+
+<p><strong>先有作品，后有 Skill。</strong>这里展示的 8 段 GIF 都来自我之前在本地做的视频，均未使用这套 Skill 生成。</p>
+
+<a href="examples/watch-to-race.gif"><img src="examples/watch-to-race.gif" alt="镜头从机械表的指针拉开，表盘成了方向盘，车架和红色车壳依次合拢，赛车驶上赛道" width="760"></a>
+
+<p><b>先盯住秒针的轴心。等你看清方向盘，车架已经从镜头两边长出来了。</b></p>
+
+<a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><strong>下载完整 ZIP</strong></a>　·　<a href="#gallery">看其他镜头</a>　·　<a href="#start">开始使用</a>　·　<a href="#prompts">复制提示词</a>　·　<a href="docs/workshop.md">动手试一遍</a>
+
+</div>
+
+<br>
+
+我在自己电脑上和 Codex 一起做了很多条视频。从最初的想法、每次转场怎么接，到最后哪一版能留下来，都是我自己反复看片、提意见、做取舍。**做完这些视频以后，我才让 Codex 回头读工程、试片和一轮轮返修记录，把本地积累的实战经验蒸馏成这套 Skill。**
+
+它把分镜、运镜、三维预演、剪辑、音画校对和局部返修整理成可复用的步骤，配上可以在本地运行的脚本。这里说的「蒸馏」指提炼工作方法，没有训练新的模型。
+
+比如上面这个镜头。两个圆都在画面中间，为什么切过去还是会跳？后来我们把叠化前后的画面放在一起看，发现两个圆心在竖直方向上差了约 **22 个像素**。先调相机，再复查接缝后的几帧，才把那一下跳动压下去。[看这次返修记录](.agents/skills/make-cinematic-video/references/repair.md#tibo-的实际例子)
+
+**这个 Skill 不是万能的。** 它能帮你把「不够丝滑」拆成能试、能比较的改动，但无法保证一条提示词就复现这些镜头。素材、审美判断和每一轮反馈都会改变结果。**我会一直用新片验证、优化和更新它。**
+
+<a id="gallery"></a>
+
+## 01　让观众一路跟下去
+
+**《可 Tibo 拒绝失败》**　从表盘出发，最后再回到表盘。看第二遍时，可以试着找每一镜留给下一镜的东西。
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="examples/race-to-sub.gif"><img src="examples/race-to-sub.gif" width="100%" alt="赛车拆解，镜头钻入轮毂，推进器和潜艇重新合拢"></a><br><b>赛车 → 潜艇</b><br>车壳散开时，画面里到处都是零件。让轮毂留在视线中央，观众就知道接下来该看哪儿。</td>
+<td width="50%" valign="top"><a href="examples/whale-breach.gif"><img src="examples/whale-breach.gif" width="100%" alt="镜头从水下跟随鲸鱼冲破海面，鲸身翻起后回落，激起浪花"></a><br><b>深海 → 鲸跃</b><br>有一版切完镜头，连胸鳍的形状都变了。后来让两镜共用同一个鲸鱼模型，先接上姿态，再换水面光影。</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="examples/sea-to-piano.gif"><img src="examples/sea-to-piano.gif" width="100%" alt="海面起伏的白色倒影慢慢拉直，一滴水打出涟漪，镜头拉远露出黑色钢琴"></a><br><b>海面 → 钢琴</b><br>我想让观众晚一点才认出钢琴。先把海上的反光拉成一道直线，等最后一圈涟漪散去，再露出琴键。</td>
+<td width="50%" valign="top"><a href="examples/piano-to-watch.gif"><img src="examples/piano-to-watch.gif" width="100%" alt="镜头推向琴槌侧面的红色轴心，进入机械表齿轮后再拉远至整块表"></a><br><b>琴槌 → 机芯</b><br>回到手表的入口藏在琴槌侧面。把那颗红色轴心放大，下一镜的齿轮就能接住视线。</td>
+</tr>
+</table>
+
+## 02　同一辆车，两个世界
+
+**《尼伯龙根·雨夜》**　先让人跟着尾灯走。等镜头撤远，车还在原来的路上，天上却多了一座城。
+
+<p align="center">
+<a href="examples/rain-taxi.gif"><img src="examples/rain-taxi.gif" width="49%" alt="雨夜低机位跟拍红色出租车，霓虹沿湿路面掠过"></a>
+<a href="examples/inverted-city.gif"><img src="examples/inverted-city.gif" width="49%" alt="从出租车尾灯拉远，桥面和头顶倒悬的城市同时出现"></a>
+</p>
+
+## 03　谁停下来，谁继续动
+
+<table>
+<tr>
+<td width="32%"><a href="examples/ginkgo-glass.gif"><img src="examples/ginkgo-glass.gif" alt="银杏叶触碰车窗，玻璃荡开涟漪，叶片悬停而另一列车从身后掠过" width="270"></a></td>
+<td valign="middle">
+
+**《等你一起走》 · 银杏穿窗 / 镜头预演**
+
+我想让时间停在叶片穿过车窗的那一刻。
+
+如果整幅画面一起停，观众很容易以为视频卡了。于是只让叶子悬在原地，玻璃上的涟漪继续向外走，旁边的列车照常飞驰。
+
+这也是我做预演的原因。先确定观众能不能看懂这个动作，再决定要花多少时间去磨玻璃的反光和叶脉。
+
+[看如何安排遮挡与运动](.agents/skills/make-cinematic-video/references/previs.md)
+
+</td>
+</tr>
+</table>
+
+<sub>以上 8 段都从我的本地视频截取。GIF 无声，已缩小尺寸和帧率，赛车拆解一段以 1.5 倍速展示。点击动图可单独查看。下载包不含原片工程、模型权重、音乐或第三方服务额度。</sub>
+
+<a id="start"></a>
+
+## 第一次使用
+
+**最快的办法是直接打开下载后的项目。** 不会写代码也可以先从分镜和转场方案开始。
+
+1. [下载 ZIP](https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip) 并解压。进入能看到 `README.md` 和 `examples` 的那层目录。
+2. 在本地 Codex 中打开这个文件夹。两套技能已经放在项目的 `.agents/skills/` 下。这个目录可能被文件管理器隐藏。
+3. 在 Codex CLI 或 IDE 输入 `$`，选择 `make-cinematic-video`。也可以用 `/skills` 检查列表。登录 Codex 后，先试下面这段，不需要额外的视频模型密钥、素材或渲染软件。
+
+```text
+$make-cinematic-video 我想做一个 6 秒横屏镜头。雨点落在咖啡杯里，
+波纹慢慢变成正在旋转的黑胶唱片。先只做分镜，不联网、不渲染。
+按秒写出画面、相机和声音。告诉我最容易穿帮的半秒在哪里，
+再给一个只改这一处的备选方案。
+```
+
+拿到方案后，先看它有没有交代杯沿和唱片在画面里有多大、圆心在哪里、从哪一帧开始转。说得清楚，再让它做最难的两秒。
+
+<details>
+<summary><b>想装到已有项目，或者让所有项目都能用？</b></summary>
+
+只复制完整的技能文件夹，保留里面的 `SKILL.md`、`agents`、`references` 和 `scripts`。主技能已经包含运镜流程，只装它就能开始。
+
+| 使用范围 | 复制后应能找到这个文件 |
+| --- | --- |
+| 一个项目 | `<你的项目>/.agents/skills/make-cinematic-video/SKILL.md` |
+| Windows 当前用户 | `%USERPROFILE%\.agents\skills\make-cinematic-video\SKILL.md` |
+| macOS / Linux 当前用户 | `~/.agents/skills/make-cinematic-video/SKILL.md` |
+
+也可以把下面整句交给能读取 GitHub 的 Codex。
+
+```text
+$skill-installer 请从 https://github.com/WeihanChen000/cinematic-video-skill/tree/main/.agents/skills/make-cinematic-video 安装主技能。若已有同名版本，先列出路径和差异，不要覆盖。
+```
+
+如果只需要运镜，把末尾目录换成 `design-camera-motion`。手动安装后若列表没更新，检查有没有多套一层目录、同名旧版或禁用配置，再从目标目录新开会话。更新前先备份自己改过的文件。[Codex 官方使用说明](https://developers.openai.com/codex/skills/)
+
+</details>
+
+<details>
+<summary><b>用 Git 获取或更新</b></summary>
+
+```bash
+git clone https://github.com/WeihanChen000/cinematic-video-skill.git
+cd cinematic-video-skill
+```
+
+在这个目录启动 Codex。后续先用 `git status` 检查本地修改，干净时可以运行 `git pull --ff-only`。复制到其他项目的技能需要单独更新。自己的视频和工程请放在独立工作目录，避免误提交到公开仓库。
+
+</details>
+
+<a id="prompts"></a>
+
+## 从想法到返修，怎么和 Codex 说
+
+| 你现在要做什么 | 选哪个 |
+| --- | --- |
+| 只有想法，想做分镜、试镜、剪辑、合成或返修 | [`$make-cinematic-video`](.agents/skills/make-cinematic-video/SKILL.md) |
+| 已有故事，只想解决机位、走位、遮挡或起落幅 | [`$design-camera-motion`](.agents/skills/design-camera-motion/SKILL.md) |
+
+**第一轮 · 只试最容易失败的动作**
+
+```text
+$make-cinematic-video 我把两个 24 fps 镜头放在素材目录里，A 是海面，B 是钢琴。
+请先核对实际帧率，找能接上的反光。各取接缝前后 1 秒，做两个低清版本。
+A 版直接匹配剪辑，B 版只多留一圈逐渐变小的水纹。总时长和音乐落点保持一致。
+缺素材先说明。别改原片，不上传素材，不调用付费服务。
+```
+
+**第二轮 · 保住满意的地方**
+
+```text
+$make-cinematic-video 保留 B 版的水纹、色调和琴键出现的时刻。
+我觉得反光在钢琴出现前突然向右跳了。先给我接缝前后各 6 帧的对照，
+找到最早跳动的帧。这轮只修横向位置，再给我同一时段的新旧并排版。
+```
+
+**第三轮 · 放回整片看**
+
+```text
+$make-cinematic-video 把通过的转场放回整片，另存新版本。
+先静音看视线有没有断，再听音乐重拍和尾音，最后合起来看。
+给我成片、还没解决的问题和下一轮能接着改的记录。
+没有实际试听或看过的地方直接标明。
+```
+
+**只需要运镜时**
+
+```text
+$design-camera-motion 竖屏 5 秒，观众先看到空走廊。
+相机横移，第 2 秒才从柱子后看到等车的人，最后画面右侧留出空位。
+给我机位、主体走位、遮挡检查和一段能直接使用的提示词。
+```
+
+## 在自己的电脑上试一次
+
+在仓库根目录执行下面这条命令。只用 Python 3.10+ 标准库，macOS 或 Linux 可将 `python` 改成 `python3`。
+
+```bash
+python examples/try_camera.py
+```
+
+脚本会在 `demo-output` 的新子目录里生成两份相机方案、逐帧轨迹和 CSV 报告。两版镜头都长 5 秒，24 fps。A 版第 24 帧看见人物面部中心，B 版第 48 帧才看见。**中心点露出和观众认出一张脸之间还有时间差。** 下一步可以用 Blender 看实际画面。
+
+[跟着实操指南导出 5 秒 MP4 →](docs/workshop.md)　·　[查看脚本与依赖 →](docs/workshop.md#tools)　·　[复制一份返修记录 →](docs/iteration.md)
+
+## 使用边界与后续更新
+
+- **分镜和提示词**可以直接从文字开始。**真正导出视频**要有素材或可生成的场景，还需要相应的本地工具、磁盘和算力。画面效果取决于模型、资产、灯光、动作和你的取舍。
+- 已经剪平的 MP4 很难单独修改被遮住的物体。需要换角度、重做手部接触或改变反射时，尽量保留源工程、分层和相机数据。
+- 即梦、可灵等外部服务是可选路线，账号、可用模型、费用和素材上传权限由你掌握。使用别人的音乐、肖像和素材前，请先确认授权。
+- **我会继续迭代这个 Skill。** 每次做新片，先拿旧版当对照。能在画面上看出改善的做法才留下来，失败条件也一起记。欢迎在 [Issues](https://github.com/WeihanChen000/cinematic-video-skill/issues) 里附上可公开的短片、时间码和你想保住的细节。
+
+<p align="center"><a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><b>下载试一镜</b></a>　·　<a href="https://github.com/WeihanChen000/cinematic-video-skill/commits/main/">查看更新</a></p>

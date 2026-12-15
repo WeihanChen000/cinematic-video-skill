@@ -1,0 +1,4 @@
+interface:
+  display_name: "运镜设计"
+  short_description: "根据剧情、参考图或现有镜头设计运镜，生成分镜提示词与三维相机轨迹"
+  default_prompt: "用 $design-camera-motion 为这段戏设计运镜，给出起落幅、动作时序和可直接使用的提示词。"
