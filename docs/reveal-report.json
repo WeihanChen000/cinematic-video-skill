@@ -1,0 +1,65 @@
+{
+  "file": "demo-output/test01/reveal.mp4",
+  "errors": [],
+  "warnings": [],
+  "video": {
+    "frames": 120,
+    "size": "270x480",
+    "fps": "24",
+    "start_s": 0.0,
+    "end_s": 5.0,
+    "max_cadence_error_ms": 0.0
+  },
+  "review": {
+    "metric": "160x90 mean absolute luma change vs previous frame, 0-255",
+    "jumps": [
+      {
+        "frame": 48,
+        "delta": 4.94868
+      },
+      {
+        "frame": 47,
+        "delta": 4.74826
+      },
+      {
+        "frame": 46,
+        "delta": 4.67785
+      },
+      {
+        "frame": 45,
+        "delta": 4.44993
+      },
+      {
+        "frame": 44,
+        "delta": 4.29604
+      },
+      {
+        "frame": 43,
+        "delta": 4.13438
+      },
+      {
+        "frame": 49,
+        "delta": 4.05826
+      },
+      {
+        "frame": 42,
+        "delta": 3.94868
+      }
+    ],
+    "holds": [
+      {
+        "first": 0,
+        "last": 24,
+        "frames": 25
+      },
+      {
+        "first": 112,
+        "last": 119,
+        "frames": 8
+      }
+    ],
+    "seams": {}
+  },
+  "audio": null,
+  "ok": true
+}

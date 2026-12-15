@@ -4,31 +4,33 @@
 
 <h1>把一块手表开上赛道</h1>
 
-<p><strong>先有作品，后有 Skill。</strong>这 8 段 GIF 均截自我此前在本地做的视频，原片没有用这套 Skill 生成。</p>
+<p><strong>先有作品，后有 Skill。</strong>这 8 段 GIF 来自我之前的本地项目，原片没有用这套公开版 Skill 生成。</p>
 
 <a href="examples/watch-to-race.gif"><img src="examples/preview/watch-to-race.webp" alt="镜头从机械表的指针拉开，表盘成了方向盘，车架和红色车壳依次合拢，赛车驶上赛道" width="760"></a>
 
 <p><b>先盯住秒针的轴心。等你看清方向盘，车架已经从镜头两边长出来了。</b></p>
 
-<a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><strong>下载完整 ZIP</strong></a>　·　<a href="#gallery">看其他镜头</a>　·　<a href="#start">开始使用</a>　·　<a href="#prompts">复制提示词</a>　·　<a href="docs/workshop.md">动手试一遍</a>
+<a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>　·　<a href="#gallery">作品</a>　·　<a href="#start">安装与使用</a>　·　<a href="#prompts">提示词</a>　·　<a href="docs/origins.md">来源</a>　·　<a href="docs/checks.md">实测记录</a>
 
 </div>
 
-<br>
+> **主播本人正在用，持续更新中。** 我正在用这套 Skill 做新片，目前还没有用它完成并公开的成片案例。后续我会继续根据试片和返修效果优化它。以后用这套 Skill 完成的作品，会和下面这些历史片段分开标注。
 
-我在自己电脑上和 Codex 一起做了很多条视频。从最初的想法、每次转场怎么接，到最后哪一版能留下来，都是我自己反复看片、提意见、做取舍。**做完这些视频以后，我才让 Codex 回头读工程、试片和一轮轮返修记录，把本地积累的实战经验蒸馏成这套 Skill。**
+## 这套 Skill 是怎么来的
 
-它把分镜、运镜、三维预演、剪辑、音画校对和局部返修整理成可复用的步骤，配上可以在本地运行的脚本。这里说的「蒸馏」指提炼工作方法，没有训练新的模型。
+我在自己电脑上和 Codex 一起做了很多条视频。**创意、转场怎么接、哪些细节得推倒重来，由我决定。** 做完这些项目，我再让 Codex 翻回源工程、试片和一轮轮修改记录，把亲自试过的做法蒸馏成分镜、运镜、预演、剪辑和返修步骤，配上能在本地运行的脚本。
 
-拿上面这个镜头来说，两个圆都在画面中间，为什么切过去还是会跳？后来我们把叠化前后的画面放在一起看，发现两个圆心在竖直方向上差了约 **22 个像素**。先调相机，再复查接缝后的几帧，才把那一下跳动压下去。[看这次返修记录](.agents/skills/make-cinematic-video/references/repair.md#tibo-的实际例子)
+上面这个转场就改过很多次。手表和方向盘明明都在画面中间，切过去怎么还会跳？把叠化前后的画面放到一起，才发现两个圆心在竖直方向上差了约 **22 个像素**。后来我把「先对齐圆心，再检查纠偏退出后的几帧」留在了[返修手册](.agents/skills/make-cinematic-video/references/repair.md#tibo-的实际例子)里。
 
-**这个 Skill 不是万能的。** 它能帮你把「不够丝滑」拆成能试、能比较的改动，但无法保证一条提示词就复现这些镜头。素材、审美判断和每一轮反馈都会改变结果。**我会一直用新片验证、优化和更新它。**
+后续补充的运镜、多人调度等方法，也参考了公开教程。[作品版本、原片时间码和 7 条外部参考](docs/origins.md)分开列出。这里说的「蒸馏」指整理制作经验，没有训练新模型。
+
+**它不是万能的。** 你仍然需要选素材、看试片、给反馈，再一轮轮改。当前版本通过了 [12 项本地检查和一次 5 秒白模导出](docs/checks.md)。这些检查能发现遮挡、帧数和节拍等问题，不能保证成片好看，也不能保证复现下方效果。
 
 <a id="gallery"></a>
 
 ## 01　让观众一路跟下去
 
-**《可 Tibo 拒绝失败》**　从表盘出发，最后再回到表盘。看第二遍时，可以试着找每一镜留给下一镜的东西。
+**《可 Tibo 拒绝失败》 · Dolce 版**　从表盘出发，最后再回到表盘。看第二遍时，可以试着找每一镜留给下一镜的东西。
 
 <table>
 <tr>
@@ -43,7 +45,7 @@
 
 ## 02　同一辆车，两个世界
 
-**《尼伯龙根·雨夜》**　先让人跟着尾灯走。等镜头撤远，车还在原来的路上，天上却多了一座城。
+**《尼伯龙根·雨夜》 · V11**　先让人跟着尾灯走。等镜头撤远，车还在原来的路上，天上却多了一座城。
 
 <p align="center">
 <a href="examples/rain-taxi.gif"><img src="examples/preview/rain-taxi.webp" width="49%" alt="雨夜低机位跟拍红色出租车，霓虹沿湿路面掠过"></a>
@@ -134,6 +136,8 @@ cd cinematic-video-skill
 | 只有想法，想做分镜、试镜、剪辑、合成或返修 | [`$make-cinematic-video`](.agents/skills/make-cinematic-video/SKILL.md) |
 | 已有故事，只想解决机位、走位、遮挡或起落幅 | [`$design-camera-motion`](.agents/skills/design-camera-motion/SKILL.md) |
 
+下面这组提示词假设你手上已有两段素材。把片名、帧率和要保留的细节换成自己的。只想先体验的读者可以跳到[无素材练习](docs/workshop.md)。
+
 **第一轮 · 只试最容易失败的动作**
 
 ```text
@@ -185,6 +189,6 @@ python examples/try_camera.py
 - **分镜和提示词**可以直接从文字开始。**真正导出视频**要有素材或可生成的场景，还需要相应的本地工具、磁盘和算力。画面效果取决于模型、资产、灯光、动作和你的取舍。
 - 已经剪平的 MP4 很难单独修改被遮住的物体。需要换角度、重做手部接触或改变反射时，尽量保留源工程、分层和相机数据。
 - 即梦、可灵等外部服务是可选路线，账号、可用模型、费用和素材上传权限由你掌握。使用别人的音乐、肖像和素材前，请先确认授权。
-- **我会继续迭代这个 Skill。** 每次做新片，先拿旧版当对照。能在画面上看出改善的做法才留下来，失败条件也一起记。欢迎在 [Issues](https://github.com/WeihanChen000/cinematic-video-skill/issues) 里附上可公开的短片、时间码和你想保住的细节。
+- **我会持续跟进、优化和更新这套 Skill。** 每次做新片，先保留旧版，再用同一段画面比较修改效果。有效的做法和失效条件都会记下来。欢迎在 [Issues](https://github.com/WeihanChen000/cinematic-video-skill/issues) 里附上可公开的短片、时间码和你想保住的细节。
 
-<p align="center"><a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><b>下载试一镜</b></a>　·　<a href="https://github.com/WeihanChen000/cinematic-video-skill/commits/main/">查看更新</a></p>
+<p align="center"><a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><b>下载完整项目</b></a>　·　<a href="https://github.com/WeihanChen000/cinematic-video-skill/commits/main/">查看更新</a></p>

@@ -2,7 +2,7 @@
 
 # 让一个人晚一秒出现在画面里
 
-你在拍一个 5 秒的竖屏镜头。相机从柱子旁横移，观众发现走廊里站着一个人。你希望第一秒先听到脚步，第二秒再看见他。这个练习只调整相机运动的时序。柱子、灯光、人物和总时长都不变。
+你在拍一个 5 秒的竖屏镜头。相机从柱子旁横移，观众发现走廊里站着一个人。设想第一秒先听到脚步，第二秒再看见他。这里只验证画面，输出的 MP4 没有脚步声或其他音轨。这个练习只调整相机运动的时序。柱子、灯光、人物和总时长都不变。
 
 ## 1　先算，不用装 Blender
 
@@ -13,7 +13,7 @@ python --version
 python examples/try_camera.py demo-output/test01
 ```
 
-这是新建目录的命令。重复练习时将下面所有 `test01` 换成 `test02`，或省略第二个参数让脚本自动选新名字。脚本使用 [原始方案](../.agents/skills/make-cinematic-video/references/reveal.json) 和 [轨迹计算器](../.agents/skills/make-cinematic-video/scripts/bake_path.py)，不联网、不上传文件。
+所有步骤都使用同一轮目录。重复练习时，请从第一条命令开始，把所有 `test01` 统一换成 `test02`。如果之前省略了目录参数，请用终端里打印的实际目录代替下文的 `demo-output/test01`。脚本使用 [原始方案](../.agents/skills/make-cinematic-video/references/reveal.json) 和 [轨迹计算器](../.agents/skills/make-cinematic-video/scripts/bake_path.py)，不联网、不上传文件。
 
 | 读取结果 | A 版 | B 版 |
 | --- | --- | --- |
@@ -37,27 +37,35 @@ $design-camera-motion 请复制 demo-output/test01/B.json 为 C.json。
 重算后对比 B、C 的首次可见帧和峰值速度。做不到就解释代价，不要覆盖旧文件。
 ```
 
+也可以直接试 [C 版走位方案](../examples/reveal-hold.json)。镜头从开头就开始慢移，在露出人物之后加速，再提前停住。对比 B、C 两份报告的 `camera_speed_m_s` 列，看看结尾停顿换来了多大的速度变化。
+
+```bash
+python -B .agents/skills/make-cinematic-video/scripts/bake_path.py examples/reveal-hold.json demo-output/test01/C
+```
+
 ## 2　再看几何预演
 
 这一步需要 Blender。下面的命令在独立后台进程中按出厂场景新建工程，示范使用 CPU 低采样。这里用几何体代表人物，方便看走位和遮挡。运行前先确认 `blender --version` 可用。如果它没有加入 PATH，可以让 Codex 改用本机已安装的 Blender 可执行文件的完整路径。
 
 ```bash
-blender -b --factory-startup -t 3 --python-exit-code 1 -P .agents/skills/make-cinematic-video/scripts/blockout.py -- demo-output/test01/B.json demo-output/layout-b --audit --render
+blender -b --factory-startup -t 3 --python-exit-code 1 -P .agents/skills/make-cinematic-video/scripts/blockout.py -- demo-output/test01/B.json demo-output/test01/layout-b --audit --render
 ```
 
-运行完成后，`demo-output/layout-b` 里应有 `layout.blend`、轨迹、报告和 `frames` 目录下从 `000000.png` 到 `000119.png` 的 120 张图。只要工程时去掉 `--render`。如果 Blender 报输出目录已存在，换一个新名字，后续命令也一起改。
+运行完成后，`demo-output/test01/layout-b` 里应有 `layout.blend`、轨迹、报告和 `frames` 目录下从 `000000.png` 到 `000119.png` 的 120 张图。只要工程时去掉 `--render`。如果 Blender 报输出目录已存在，换一个新名字，后续命令也一起改。
 
 ## 3　导出 5 秒无声 MP4
 
 这一步需要带 libx264 编码器的 FFmpeg。先检查 `ffmpeg -version`，然后从原来的根目录继续。PowerShell 和 Bash 可直接使用下列格式。Windows 批处理文件中要把 `%` 写成 `%%`。
 
 ```bash
-ffmpeg -v error -n -framerate 24 -i "demo-output/layout-b/frames/%06d.png" -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart demo-output/reveal.mp4
-python -B .agents/skills/make-cinematic-video/scripts/check_cut.py demo-output/reveal.mp4 --fps 24 --frames 120 --size 270x480 --silent --report demo-output/report.json
-python -B .agents/skills/make-cinematic-video/scripts/review.py strip demo-output/reveal.mp4 demo-output/seam.jpg --fps 24 --start 44 --count 8 --width 150
+ffmpeg -v error -n -framerate 24 -i "demo-output/test01/layout-b/frames/%06d.png" -c:v libx264 -crf 18 -pix_fmt yuv420p -movflags +faststart demo-output/test01/reveal.mp4
+python -B .agents/skills/make-cinematic-video/scripts/check_cut.py demo-output/test01/reveal.mp4 --fps 24 --frames 120 --size 270x480 --silent --report demo-output/test01/report.json
+python -B .agents/skills/make-cinematic-video/scripts/review.py strip demo-output/test01/reveal.mp4 demo-output/test01/seam.jpg --fps 24 --start 44 --count 8 --width 150
 ```
 
-打开 `demo-output/reveal.mp4` 看一遍，再看 `seam.jpg`。对比第 44 至 51 帧。报告给出了面部中心露出的时刻，逐帧图能看见球体边缘更早出现。最后问自己，在正常速度下有没有足够的时间看清人。
+打开 `demo-output/test01/reveal.mp4` 看一遍，再看 `seam.jpg`。对比第 44 至 51 帧。报告给出了面部中心露出的时刻，逐帧图能看见球体边缘更早出现。最后问自己，在正常速度下有没有足够的时间看清人。
+
+[对照本次导出的画面与检查报告](checks.md)
 
 这个例子在 Windows 上使用 Python 3.12、Blender 4.2 和 FFmpeg 6.1 验证过。它验证的是这条预演流程。其他操作系统、软件组合、第三方生成平台和任意外部项目需要各自试跑。
 
