@@ -1,4 +1,4 @@
 interface:
   display_name: "电影感短片制作与精修"
-  short_description: "从剧情选镜、多角色调度、运镜和白模预演到音乐转场、写实返修与成片验收"
-  default_prompt: "用 $make-cinematic-video 保留原片认可的细节，按剧情和音乐设计人物调度与运镜，先试最难的镜头与转场，再完成短片和验收。"
+  short_description: "从想法到剧本和样片，主动复盘，按你的取舍反复打磨，再分阶段制作"
+  default_prompt: "用 $make-cinematic-video 把我的想法写成初稿，先出 Demo，自己复盘并推荐改法。按我的取舍打磨，等我满意并要求列计划后，再分阶段做样片和复盘。"

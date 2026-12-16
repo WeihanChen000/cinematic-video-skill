@@ -10,11 +10,24 @@
 
 <p><b>先盯住秒针的轴心。等你看清方向盘，车架已经从镜头两边长出来了。</b></p>
 
-<a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>　·　<a href="#gallery">作品</a>　·　<a href="#start">安装与使用</a>　·　<a href="#prompts">提示词</a>　·　<a href="docs/origins.md">来源</a>　·　<a href="docs/checks.md">实测记录</a>
+<a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>　·　<a href="#workflow">我的工作流</a>　·　<a href="#gallery">作品</a>　·　<a href="#start">安装与使用</a>　·　<a href="#prompts">提示词</a>　·　<a href="docs/origins.md">来源</a>　·　<a href="docs/checks.md">实测记录</a>
 
 </div>
 
 > **主播本人正在用，持续更新中。** 我正在用这套 Skill 做新片，目前还没有用它完成并公开的成片案例。后续我会继续根据试片和返修效果优化它。以后用这套 Skill 完成的作品，会和下面这些历史片段分开标注。
+
+<a id="workflow"></a>
+
+## 我是怎么和 Codex 一起做片的
+
+我经常只有一个画面。比如海面慢慢平静下来，最后一圈涟漪还没散，镜头一拉开，观众才发现那是一架钢琴。
+
+1. **我给想法，Codex 写初稿、出 Demo。** 先做最难判断的几秒。这一镜，我想看水面究竟在哪一刻变成了琴盖。
+2. **Codex 先看自己的样片。** 哪一帧露馅了，哪一处值得留，怎么改，改了又会牺牲什么？它得先给出自己的判断。
+3. **我做取舍，再看下一版。** 我可以只要 A 版的水纹、B 版的运镜，也可以两个都不要。保留我喜欢的部分，把同一段放在一起对照，直到效果对了。
+4. **方向定了，我再让它列分阶段计划。** 每个阶段都出样片、复盘、再改。只想打磨第一阶段时，就留在第一阶段。
+
+[看一轮完整复盘](.agents/skills/make-cinematic-video/references/workflow.md#一个复盘示例)　·　[怎样用停顿制造落差](.agents/skills/make-cinematic-video/references/impact.md)　·　[复制自己的试片记录](docs/iteration.md)
 
 ## 这套 Skill 是怎么来的
 
@@ -22,9 +35,9 @@
 
 上面这个转场就改过很多次。手表和方向盘明明都在画面中间，切过去怎么还会跳？把叠化前后的画面放到一起，才发现两个圆心在竖直方向上差了约 **22 个像素**。后来我把「先对齐圆心，再检查纠偏退出后的几帧」留在了[返修手册](.agents/skills/make-cinematic-video/references/repair.md#tibo-的实际例子)里。
 
-后续补充的运镜、多人调度等方法，也参考了公开教程。[作品版本、原片时间码和 7 条外部参考](docs/origins.md)分开列出。这里说的「蒸馏」指整理制作经验，没有训练新模型。
+后续补充的运镜、多人调度和节奏处理方法，也参考了公开教程。[作品版本、原片时间码和 8 条外部参考](docs/origins.md)分开列出。这里说的「蒸馏」指整理制作经验，没有训练新模型。
 
-**它不是万能的。** 你仍然需要选素材、看试片、给反馈，再一轮轮改。当前版本通过了 [12 项本地检查和一次 5 秒白模导出](docs/checks.md)。这些检查能发现遮挡、帧数和节拍等问题，不能保证成片好看，也不能保证复现下方效果。
+仓库里有 [13 项本地检查和一次 5 秒白模导出记录](docs/checks.md)。工具能检查遮挡、帧数和节拍。片子是不是好看，还得自己看样片、听声音、做选择。
 
 <a id="gallery"></a>
 
@@ -38,7 +51,7 @@
 <td width="50%" valign="top"><a href="examples/whale-breach.gif"><img src="examples/preview/whale-breach.webp" width="100%" alt="镜头从水下跟随鲸鱼冲破海面，鲸身翻起后回落，激起浪花"></a><br><b>深海 → 鲸跃</b><br>有一版切完镜头，连胸鳍的形状都变了。后来让两镜共用同一个鲸鱼模型，先接上姿态，再换水面光影。</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="examples/sea-to-piano.gif"><img src="examples/preview/sea-to-piano.webp" width="100%" alt="海面起伏的白色倒影慢慢拉直，一滴水打出涟漪，镜头拉远露出黑色钢琴"></a><br><b>海面 → 钢琴</b><br>我想让观众晚一点才认出钢琴。先把海上的反光拉成一道直线，等最后一圈涟漪散去，再露出琴键。</td>
+<td width="50%" valign="top"><a href="examples/sea-to-piano.gif"><img src="examples/preview/sea-to-piano.webp" width="100%" alt="海面起伏的白色倒影慢慢拉直，一滴水打出涟漪，镜头拉远露出黑色钢琴"></a><br><b>海面 → 钢琴</b><br>我想让观众晚一点才认出钢琴。先把海上的反光拉成一道直线，趁最后一圈涟漪还在，拉开镜头露出琴键。</td>
 <td width="50%" valign="top"><a href="examples/piano-to-watch.gif"><img src="examples/preview/piano-to-watch.webp" width="100%" alt="镜头推向琴槌侧面的红色轴心，进入机械表齿轮后再拉远至整块表"></a><br><b>琴槌 → 机芯</b><br>回到手表的入口藏在琴槌侧面。把那颗红色轴心放大，下一镜的齿轮就能接住视线。</td>
 </tr>
 </table>
@@ -135,6 +148,18 @@ cd cinematic-video-skill
 | --- | --- |
 | 只有想法，想做分镜、试镜、剪辑、合成或返修 | [`$make-cinematic-video`](.agents/skills/make-cinematic-video/SKILL.md) |
 | 已有故事，只想解决机位、走位、遮挡或起落幅 | [`$design-camera-motion`](.agents/skills/design-camera-motion/SKILL.md) |
+
+**手上只有一个想法时**，把下面第一句换成你自己最想拍的画面。
+
+~~~text
+$make-cinematic-video 我想拍一场雨。雨停了，路面上的霓虹倒影里游过一条鱼。
+镜头退开，才发现这里是深夜便利店的鱼缸。
+先写短剧本，做一段能看清这个变化的低清 Demo。自己看完，告诉我
+哪一刻最容易穿帮、你推荐怎么改、会损失什么。等我选完再试下一版。
+先用本地工具，不上传素材，不调用付费服务。
+~~~
+
+选好方向后，可以接着说「这版感觉对了。按制作难点列分阶段计划，每阶段告诉我能看到什么、怎么判断有没有做好。先只给计划。」
 
 下面这组提示词假设你手上已有两段素材。把片名、帧率和要保留的细节换成自己的。只想先体验的读者可以跳到[无素材练习](docs/workshop.md)。
 

@@ -131,6 +131,22 @@ class WorkflowTests(unittest.TestCase):
         edit["shots"][1]["start"] += 1
         self.tool("timeline.py", "plan", self.save("gap.json", edit), failure="Gap or overlap")
 
+    def test_hold_across_beats_keeps_the_rebound_on_time(self):
+        # Use the actual score shipped in the editing exercise.
+        guide = (FILM / "references/impact.md").read_text(encoding="utf-8")
+        score = json.loads(guide.split("~~~json\n", 1)[1].split("\n~~~", 1)[0])
+        edit = dict(fps=24, rate=48000, frames=96, shots=[
+            dict(id=f"shot-{start}", start=start, frames=count, local=0)
+            for start, count in [(0, 12), (12, 12), (24, 12), (36, 60)]
+        ])
+        self.tool("cues.py", self.save("edit.json", edit),
+                  self.save("score.json", score), "events.json")
+        hold, rebound = read(self.work / "events.json")
+        self.assertEqual((hold["frame"], hold["release_frame"]), (36, 72))
+        self.assertEqual((hold["shot"], rebound["shot"]), ("shot-36", "shot-36"))
+        self.assertEqual((rebound["frame"], rebound["local_frame"]), (72, 36))
+        self.assertEqual((hold["end_sample"], rebound["sample"]), (144000, 144000))
+
     def test_tempo_change_and_audio_clock(self):
         self.tool("timeline.py", "init", "edit.json", "--fps", "24", "--rate", "48000")
         score = dict(tempo=[dict(beat=0, bpm=120), dict(beat=4, bpm=60)],
