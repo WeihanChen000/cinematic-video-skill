@@ -17,6 +17,7 @@ def main():
     p.add_argument("--columns",type=int,default=4)
     p.add_argument("--width",type=int,help="pixel width per video, or per cell")
     p.add_argument("--silent",action="store_true")
+    p.add_argument("--no-chapters",action="store_true",help="Omit source chapter tracks for anonymous comparisons")
     p.add_argument("--fade",action="store_true",help="apply short listening fades to the excerpt")
     p.add_argument("--ffmpeg")
     args=p.parse_args()
@@ -72,6 +73,8 @@ def main():
                 fade=min(.075,dur*.2)
                 run+=["-af",f"atrim=start={begin:.9f}:duration={dur:.9f},asetpts=PTS-STARTPTS"+(f",afade=t=in:d={fade:.9f},afade=t=out:st={dur-fade:.9f}:d={fade:.9f}" if args.fade else "")]
         else: run+=["-an"]
+        if args.no_chapters:
+            run+=["-map_chapters","-1","-map_metadata:s","-1"]
         run+=["-c:v","libx264","-crf","22" if mode=="proxy" else "17","-preset","fast","-pix_fmt","yuv420p","-map_metadata","-1","-movflags","+faststart",str(dst)]
     # Count actual source frames for a strip, including a possible early EOF.
     if mode=="strip":

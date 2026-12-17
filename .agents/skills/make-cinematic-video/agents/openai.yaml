@@ -1,4 +1,4 @@
 interface:
   display_name: "电影感短片制作与精修"
-  short_description: "从想法到剧本和样片，主动复盘，按你的取舍反复打磨，再分阶段制作"
-  default_prompt: "用 $make-cinematic-video 把我的想法写成初稿，先出 Demo，自己复盘并推荐改法。按我的取舍打磨，等我满意并要求列计划后，再分阶段做样片和复盘。"
+  short_description: "从剧本到样片，按创作者取舍分阶段打磨，支持机械变形、独立盲审和网页交互"
+  default_prompt: "用 $make-cinematic-video 把我的想法写成初稿，先出 Demo 并主动复盘。复杂三维先用简模试镜，关键版本做独立对照。按我的取舍改，等我满意并要求列计划后，再分阶段制作。"

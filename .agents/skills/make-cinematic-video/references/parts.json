@@ -1,0 +1,41 @@
+{
+  "fps": 24, "frames": 48, "size": [320, 180], "lens": 42, "ease": "smooth",
+  "meta": {
+    "purpose": "导流罩上、下两半沿导轨收拢，夹住中央轴座。仅演示平移和贴合。",
+    "axis": "m, Z up, view from -Y",
+    "locked": ["轴心位置", "上下壳在第 36 帧同时到位"],
+    "sound": {"36": "锁扣声"}
+  },
+  "camera": [
+    [0, [0.50, -3.25, 1.35], [0, 0, 1]],
+    [24, [0.24, -2.82, 1.18], [0, 0, 1]],
+    [47, [-0.12, -2.45, 1.08], [0, 0, 1]]
+  ],
+  "watch": ["Hub", "Upper", "Lower"],
+  "objects": [
+    {
+      "id": "Hub", "shape": "box", "size": [0.62, 0.5, 0.2],
+      "rgb": [0.64, 0.28, 0.08], "material": "brushed bronze",
+      "envelope": [[-0.31, -0.25, 0.9], [0.31, 0.25, 1.1]],
+      "keys": [[0, [0, 0, 1]]],
+      "meta": {"owner": "core", "from": "wheel hub", "to": "drive coupling"}
+    },
+    {
+      "id": "Upper", "shape": "box", "size": [0.86, 0.4, 0.12],
+      "rgb": [0.14, 0.2, 0.28], "material": "painted alloy",
+      "envelope": [[-0.44, -0.21, 1.1], [0.44, 0.21, 1.54]],
+      "keys": [[0, [0, 0, 1.46]], [10, [0, 0, 1.46]], [36, [0, 0, 1.16]]],
+      "meta": {"owner": "shell", "from": "body panel", "to": "upper shroud"}
+    },
+    {
+      "id": "Lower", "shape": "box", "size": [0.86, 0.4, 0.12],
+      "rgb": [0.14, 0.2, 0.28], "material": "painted alloy",
+      "envelope": [[-0.44, -0.21, 0.46], [0.44, 0.21, 0.90]],
+      "keys": [[0, [0, 0, 0.54]], [10, [0, 0, 0.54]], [36, [0, 0, 0.84]]],
+      "meta": {"owner": "shell", "from": "undertray", "to": "lower shroud"}
+    }
+  ],
+  "contacts": [["Hub", "Upper", 36, 48], ["Hub", "Lower", 36, 48]],
+  "allow_overlap": [],
+  "tolerance_m": 0.0001
+}

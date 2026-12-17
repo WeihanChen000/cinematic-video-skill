@@ -10,11 +10,55 @@
 
 <p><b>先盯住秒针的轴心。等你看清方向盘，车架已经从镜头两边长出来了。</b></p>
 
-<a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>　·　<a href="#workflow">我的工作流</a>　·　<a href="#gallery">作品</a>　·　<a href="#start">安装与使用</a>　·　<a href="#prompts">提示词</a>　·　<a href="docs/origins.md">来源</a>　·　<a href="docs/checks.md">实测记录</a>
+<a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><strong>下载 ZIP</strong></a>　·　<a href="#updates"><strong>更新记录</strong></a>　·　<a href="#workflow">我的工作流</a>　·　<a href="#gallery">作品</a>　·　<a href="#start">安装与使用</a>　·　<a href="#prompts">提示词</a>　·　<a href="docs/origins.md">来源</a>　·　<a href="docs/checks.md">实测记录</a>
 
 </div>
 
-> **主播本人正在用，持续更新中。** 我正在用这套 Skill 做新片，目前还没有用它完成并公开的成片案例。后续我会继续根据试片和返修效果优化它。以后用这套 Skill 完成的作品，会和下面这些历史片段分开标注。
+> **主播本人正在用，持续更新中。** 我会根据试片和返修效果继续改进。下面的历史片段是经验来源，以后用这套 Skill 做完并公开的成片会单独标注。
+
+<a id="updates"></a>
+
+<!-- skill-history -->
+<!-- snapshot ec515af17cc6b7711123a0bc4fe339180f19c7bc3a86712edbce84b39ce4923d 5cf48744732fec77eccdda0bff3b3093b3e3ae29dab58611f9d597c79964bef6 -->
+
+**最近更新　2026-12-17**　·　**机械变形与匿名盲审**
+
+赛车变潜艇时，先用零件表写清轮毂、轮辐和车壳的去向，再用简模试拍。新增工具能定位平移时的穿插和离缝，还能把两版静帧或等长静音片段随机排成 A/B。旋转件仍要看真实网格，节奏和声音要回到原片复核。
+
+<details>
+<summary><strong>展开全部 13 条更新记录</strong></summary>
+
+
+#### 2026-12-17
+
+- **机械变形与匿名盲审**　赛车变潜艇时，先用零件表写清轮毂、轮辐和车壳的去向，再用简模试拍。新增工具能定位平移时的穿插和离缝，还能把两版静帧或等长静音片段随机排成 A/B。旋转件仍要看真实网格，节奏和声音要回到原片复核。
+- **每次更新都有记录**　现在可以从 Skill 入口回看每次改了什么。下载包也保留同一份记录，离线时能查到手上这一版包含哪些改动。
+
+#### 2026-12-16
+
+- **先看样片，再定下一步**　给一个想法就能先试最难的几秒。每版样片附上值得保留的细节、最影响观感的问题和改法。你选好方向后，再按需要分阶段制作。
+- **海面什么时候变成琴盖**　补上了水滴、倒影和琴键出现的先后关系。试剪时只改变拉远的时机，比较哪一版让观众更晚发现钢琴，又不会错过重音。
+- **用停顿制造落差**　新增动作蓄力、声音留白和延后切镜三种试法。配套练习让镜头跨过两个剪点，检查指针回弹是否还落在原来的重音上。
+
+#### 2026-12-15
+
+- **公开版增加实测记录**　补充 12 项检查和一段 5 秒白模的逐帧结果，展示人物边缘和面部中心先后露出的差别。历史作品与这套工具的试验结果分开标注。
+- **作品预览更轻**　作品页先加载轻量动图，点开仍可查看原来的 8 段 GIF。想先看转场效果，不必一次加载全部原图。
+- **两套 Skill 首次公开**　一起发布短片制作和运镜设计两套工具、8 段作品选段，以及一个不需要自备素材的运镜练习。
+- **开发｜多人走位与视线交接**　把角色动作、画外声和视线转移放在同一条时间线上，检查接手的角色会不会提前露出，交物时两只手有没有接上。
+- **开发｜运镜接入短片流程**　做分镜和转场时一起安排机位、焦点与遮挡。逐帧计算主体中心何时进入画面、何时从遮挡物后面露出。
+- **开发｜七种运镜示范**　整理七种运镜的起幅、运动和落幅，补上三维走位示例。选镜头前，先说清观众跟着相机移动能发现什么。
+- **开发｜可编辑白模与分段交接**　可以在 Blender 里预演镜头。长段拆开制作时，为前后片段留出衔接余量，并用声音或动作确定交接点。
+
+#### 2026-12-13
+
+- **开发｜第一版短片制作流程**　把构思、分镜、制作、逐镜返修和本地成片检查串起来。发现接缝跳动时，可以定位问题片段，保留其余已经满意的镜头。
+
+[单独打开更新记录](.agents/skills/make-cinematic-video/references/updates.md)
+
+</details>
+
+<!-- /skill-history -->
 
 <a id="workflow"></a>
 
@@ -35,9 +79,9 @@
 
 上面这个转场就改过很多次。手表和方向盘明明都在画面中间，切过去怎么还会跳？把叠化前后的画面放到一起，才发现两个圆心在竖直方向上差了约 **22 个像素**。后来我把「先对齐圆心，再检查纠偏退出后的几帧」留在了[返修手册](.agents/skills/make-cinematic-video/references/repair.md#tibo-的实际例子)里。
 
-后续补充的运镜、多人调度和节奏处理方法，也参考了公开教程。[作品版本、原片时间码和 8 条外部参考](docs/origins.md)分开列出。这里说的「蒸馏」指整理制作经验，没有训练新模型。
+后续补充的运镜、多人调度和节奏处理方法，也参考了公开教程。[作品版本、原片时间码和公开参考](docs/origins.md)分开列出。这里说的「蒸馏」指整理制作经验，没有训练新模型。
 
-仓库里有 [13 项本地检查和一次 5 秒白模导出记录](docs/checks.md)。工具能检查遮挡、帧数和节拍。片子是不是好看，还得自己看样片、听声音、做选择。
+仓库里有 [13 项自动化检查、白模试渲与匿名对照记录](docs/checks.md)。工具能检查遮挡、帧数和节拍。片子是不是好看，还得自己看样片、听声音、做选择。
 
 <a id="gallery"></a>
 
@@ -216,4 +260,4 @@ python examples/try_camera.py
 - 即梦、可灵等外部服务是可选路线，账号、可用模型、费用和素材上传权限由你掌握。使用别人的音乐、肖像和素材前，请先确认授权。
 - **我会持续跟进、优化和更新这套 Skill。** 每次做新片，先保留旧版，再用同一段画面比较修改效果。有效的做法和失效条件都会记下来。欢迎在 [Issues](https://github.com/WeihanChen000/cinematic-video-skill/issues) 里附上可公开的短片、时间码和你想保住的细节。
 
-<p align="center"><a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><b>下载完整项目</b></a>　·　<a href="https://github.com/WeihanChen000/cinematic-video-skill/commits/main/">查看更新</a></p>
+<p align="center"><a href="https://github.com/WeihanChen000/cinematic-video-skill/archive/refs/heads/main.zip"><b>下载完整项目</b></a>　·　<a href="https://github.com/WeihanChen000/cinematic-video-skill/commits/main/">查看提交明细</a>　·　<a href=".agents/skills/make-cinematic-video/references/updates.md">完整更新记录</a></p>
