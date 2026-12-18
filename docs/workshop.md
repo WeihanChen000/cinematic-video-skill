@@ -94,6 +94,46 @@ python -B .agents/skills/make-cinematic-video/scripts/check_blocking.py .agents/
 | 通过镜头表组装图序列 | Python、Pillow、FFmpeg 5.1+ | `timeline.py assemble` |
 | 解码检查、抽帧、新旧对照 | Python、FFmpeg 5.1+ | `check_cut.py` · `review.py` · [返修方法](../.agents/skills/make-cinematic-video/references/repair.md) |
 
+<a id="local-references"></a>
+## 用自己的选题表和配乐
+
+这是可选的离线检索。脚本只读本地文件，不下载音乐。用自己信任的工作簿和有权使用的音频，建议放在仓库外。以下命令从仓库根目录运行，把 `选题.xlsx` 换成实际路径。
+
+```text
+python -X utf8 .agents/skills/make-cinematic-video/scripts/find_inspiration.py --book 选题.xlsx 同形 转场
+python -X utf8 .agents/skills/make-cinematic-video/scripts/find_inspiration.py --book 选题.xlsx --kind 本地配乐 --limit 2 赛车 漂移
+```
+
+不传 `--book` 时，先用环境变量 `CINEMATIC_REFERENCE_BOOK`，再找当前目录的 `抖音选题记录表.xlsx`。任选一个工作表即可，首行写列名，每行填好编号和主题。
+
+| 工作表 | 必填列 | 按需补充 |
+| --- | --- | --- |
+| 技巧积累 | 编号、技巧 | 什么时候用、具体做法、怎么检查效果、参考原片与时间 |
+| 采风灵感库 | 编号、原片 | 类别、值得借鉴的做法、我的试拍方案、原片里值得回看的片段 |
+| 抖音选题 | 编号、选题 | 共鸣点、开场、转场设计、结尾反转 |
+| 配乐备选 | 编号、曲目 | 情绪、适用场景、试剪方法、来源、参考项目、状态 |
+
+例如在「技巧积累」填 `T01` 和「同形转场」，在「具体做法」写「用表盘圆心接车轮轮毂」。运行第一条命令应能找到这条记录。
+
+要在「配乐备选」匹配试听文件，按表中顺序排列各列，在 F 列插入指向 `https://www.douyin.com/video/数字作品号` 的超链接。把音频放到表格旁的 `Music/Douyin/数字作品号.mp3`。脚本只取编号，输出匹配的本地路径。实际试听、版本与授权范围仍需自行核对。
+
+<details>
+<summary>已有独立曲库时，也可以用 JSON 索引</summary>
+
+在工作簿旁准备 `Music/index.json`，没有工作簿时使用当前目录。文件内容为数组，下面是一条示例。将 `sha256` 换成源文件实际的 64 位十六进制摘要。时间均用秒，`duration` 为全曲长度，`start` 是可选试听片段 `Music/cuts/M01.mp3` 在原曲里的起点，`cue` 为原曲中的动作落点。
+
+```json
+[{
+  "id": "M01", "file": "tracks/M01.mp3", "title": "示例曲", "artist": "作者",
+  "group": "紧张", "tags": ["赛车", "漂移"], "cue": 14, "start": 10, "duration": 96,
+  "tip": "低鼓对准甩尾", "rights": "待核实", "proof": "试剪记录", "sha256": "替换为源文件摘要"
+}]
+```
+
+把对应源文件放在 `Music/tracks/M01.mp3`，运行第二条命令。仅有索引时省略 `--book 选题.xlsx`。文件缺失或摘要不符的曲目将从本地配乐推荐中跳过。
+
+</details>
+
 ## 常见卡点
 
 - **找不到技能**　检查当前打开的目录能否直接看到 `.agents/skills/make-cinematic-video/SKILL.md`。只复制一个 Markdown 文件会丢掉脚本和参考资料。

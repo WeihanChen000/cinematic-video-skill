@@ -85,6 +85,8 @@ check_cut 全解码首条画面和首条音轨。无声片显式加 `--silent`�
 
 ## 6. 复看与分发
 
+常速看开头、高潮和结尾。对重点接缝先静音看、再单听、最后合看，检查补偿退出后和修改范围外的画面与声音。循环片首尾连播两遍。数值异常只提示复看，说明未能验证的部分。
+
 ```powershell
 python "$S/review.py" strip film-v2.mp4 seam.jpg --start 44 --count 8 --columns 4 --fps 24
 python "$S/review.py" clip film-v2.mp4 context.mp4 --start 24 --count 48 --fps 24
